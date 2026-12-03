@@ -4,9 +4,26 @@
 
 ## System Architecture
 
-![Level 2 Customer Segmentation system architecture](docs/readme-system-architecture.svg)
+```mermaid
+flowchart TD
+  N1["Retail transactions"]
+  N2["Customer RFM aggregation"]
+  N3["StandardScaler"]
+  N4["K-Means"]
+  N5["Customer profiles"]
+  N6["PCA visualization"]
+  N7["Silhouette comparison"]
+  N8["Frozen K=4 artifact"]
+  N1 --> N2
+  N2 --> N3
+  N3 --> N4
+  N4 --> N5
+  N3 --> N6
+  N4 --> N7
+  N4 --> N8
+```
 
-K-Means uses all three scaled RFM features. PCA helps visualize the segments. The later audit found a higher silhouette score for two clusters. The saved four-cluster model preserves the original segmentation and still requires a business justification for four groups.
+Clustering uses the three scaled RFM features. The frozen four-cluster artifact and the silhouette comparison serve different purposes.
 
 ## Project Overview
 
