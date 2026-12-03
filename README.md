@@ -6,19 +6,20 @@
 
 ```mermaid
 flowchart TD
-  N1["Online Retail purchase transactions"]
-  N2["Aggregate recency, purchase frequency, and total spending by customer"]
-  N3["Scale the three RFM features with StandardScaler"]
-  N4["Compare K-Means configurations using silhouette scores"]
-  N5["Apply the frozen four-cluster K-Means model"]
-  N6["Summarize the four customer profiles"]
-  N7["Project features with PCA for visualization"]
+  N1["`**Summarize Online Retail transactions by customer**
+Each customer receives recency, purchase frequency, and total spending features.`"]
+  N2["`**Standardize the three customer features**
+StandardScaler transforms the inputs used for clustering.`"]
+  N3["`**Generate the four customer profiles**
+The frozen K-Means model assigns customers to four clusters, which are summarized by their purchasing behavior.`"]
+  N4["`**Compare candidate cluster counts**
+Silhouette scores measure separation in the same scaled feature space. Two clusters scored higher than four in the audit.`"]
+  N5["`**Visualize customer segments with PCA**
+PCA projects the scaled features into fewer dimensions for visualization.`"]
   N1 --> N2
   N2 --> N3
-  N3 --> N4
-  N3 --> N5
-  N5 --> N6
-  N3 --> N7
+  N2 --> N4
+  N2 --> N5
 ```
 
 K-Means uses all three scaled RFM features. PCA helps visualize the segments. The later audit found a higher silhouette score for two clusters. The saved four-cluster model preserves the original segmentation and still requires a business justification for four groups.
